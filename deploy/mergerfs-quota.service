@@ -1,0 +1,19 @@
+[Unit]
+Description=Reconcile mergerfs ext4 project hard limits
+ConditionPathExists=/etc/mergerfs-quota/config.json
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/mergerfs-quota sync /etc/mergerfs-quota/config.json --execute
+StateDirectory=mergerfs-quota
+StateDirectoryMode=0700
+UMask=0077
+TimeoutStartSec=45
+NoNewPrivileges=true
+Nice=15
+IOSchedulingClass=idle
+PrivateTmp=true
+ProtectHome=true
+ProtectSystem=full
+RestrictAddressFamilies=AF_UNIX AF_NETLINK
+CapabilityBoundingSet=CAP_SYS_ADMIN CAP_DAC_READ_SEARCH CAP_DAC_OVERRIDE CAP_FOWNER

@@ -1,0 +1,29 @@
+[Unit]
+Description=Experimental event-driven ext4 project quota transfers for stock mergerfs
+Conflicts=mergerfs-quota.timer mergerfs-quota.service mergerfs-quota-watch.service mergerfs-quota-predict.service
+RequiresMountsFor=/srv/mergerfs/data-pool
+After=local-fs.target
+OnFailure=mergerfs-quota-alert.service
+StartLimitIntervalSec=300
+StartLimitBurst=3
+
+[Service]
+Type=notify
+NotifyAccess=main
+Restart=on-failure
+RestartSec=10
+TimeoutStartSec=120
+ExecStartPre=/usr/bin/mountpoint -q /srv/mergerfs/data-pool
+ExecStart=/opt/mergerfs-quota/1.0.0b1/bin/python -I -m mergerfs_quota events /etc/mergerfs-quota/config.json --execute
+StateDirectory=mergerfs-quota
+StateDirectoryMode=0700
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectHome=true
+ProtectSystem=full
+RestrictAddressFamilies=AF_UNIX AF_NETLINK
+CapabilityBoundingSet=CAP_SYS_ADMIN CAP_DAC_READ_SEARCH CAP_DAC_OVERRIDE CAP_FOWNER
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,22 @@
+[Unit]
+Description=Read-only mergerfs capacity checks
+After=local-fs.target
+ConditionPathExists=/etc/mergerfs-quota/config.json
+StartLimitIntervalSec=300
+StartLimitBurst=4
+
+[Service]
+Type=simple
+ExecStart=/usr/local/bin/mergerfs-quota check /etc/mergerfs-quota/config.json --interval 60
+Restart=on-failure
+RestartSec=30
+NoNewPrivileges=true
+Nice=15
+IOSchedulingClass=idle
+PrivateTmp=true
+ProtectHome=true
+ProtectSystem=full
+CapabilityBoundingSet=CAP_SYS_ADMIN CAP_DAC_READ_SEARCH CAP_DAC_OVERRIDE CAP_FOWNER
+
+[Install]
+WantedBy=multi-user.target

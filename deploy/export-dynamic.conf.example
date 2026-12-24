@@ -1,0 +1,10 @@
+# Drop-in for a dedicated export unit only. Do not attach to a global NFS service.
+# Set the approved, platform-specific mergerfs SHA256 in the root-owned file.
+# Dynamic allocation only. For fixed allocation use export-fixed.conf.example.
+[Unit]
+Requires=mergerfs-quota-events.service
+After=mergerfs-quota-events.service nfs-server.service
+
+[Service]
+EnvironmentFile=/etc/mergerfs-quota/approved.env
+ExecStartPre=/opt/mergerfs-quota/1.0.0b1/bin/python -I -m mergerfs_quota export-check /etc/mergerfs-quota/config.json --mergerfs-sha256 ${MERGERFS_SHA256}

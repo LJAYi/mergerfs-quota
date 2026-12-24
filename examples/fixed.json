@@ -1,0 +1,14 @@
+{
+  "layout": "project",
+  "allocation": "fixed",
+  "pool": "/srv/mergerfs/data-pool",
+  "directory": "1002/data",
+  "project_id": 123456,
+  "limit": "72TiB",
+  "branches": [
+    {"name":"disk1","uuid":"00000000-0000-4000-8000-000000000001","reserve":"0KiB","limit":"14TiB"},
+    {"name":"disk2","uuid":"00000000-0000-4000-8000-000000000002","reserve":"0KiB","limit":"14TiB"},
+    {"name":"disk3","uuid":"00000000-0000-4000-8000-000000000003","reserve":"0KiB","limit":"25TiB"},
+    {"name":"disk4","uuid":"00000000-0000-4000-8000-000000000004","reserve":"1TiB","limit":"19TiB"}
+  ]
+}

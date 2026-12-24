@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=77.0.3"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mergerfs-quota"
+version = "1.0.0b1"
+readme = "README.md"
+description = "Ext4 project quota management and offline maintenance for mergerfs"
+requires-python = ">=3.9"
+dependencies = []
+license = "MIT"
+license-files = ["LICENSE"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3",
+]
+
+[project.scripts]
+mergerfs-quota = "mergerfs_quota.__main__:main"
+
+[tool.setuptools]
+packages = ["mergerfs_quota"]

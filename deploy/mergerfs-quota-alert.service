@@ -1,0 +1,9 @@
+[Unit]
+Description=Record an operator alert when mergerfs quota transfers stop
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/logger -p daemon.crit -t mergerfs-quota-alert "Automatic quota transfers failed. Check mounts, free space and pending.json before restarting."
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true

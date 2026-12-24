@@ -1,0 +1,11 @@
+[Unit]
+Description=Periodically check ext4 project budgets
+
+[Timer]
+OnBootSec=2min
+OnUnitInactiveSec=60s
+AccuracySec=5s
+Unit=mergerfs-quota.service
+
+[Install]
+WantedBy=timers.target

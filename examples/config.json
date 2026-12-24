@@ -1,0 +1,23 @@
+{
+  "pool": "/srv/mergerfs/example",
+  "directory": "projects",
+  "project_id": 42,
+  "limit": "10TiB",
+  "branches": [
+    {
+      "name": "drive1",
+      "uuid": "00000000-0000-4000-8000-000000000001",
+      "reserve": "16GiB"
+    },
+    {
+      "name": "drive2",
+      "uuid": "00000000-0000-4000-8000-000000000002",
+      "reserve": "16GiB"
+    },
+    {
+      "name": "drive3",
+      "uuid": "00000000-0000-4000-8000-000000000003",
+      "reserve": "1TiB"
+    }
+  ]
+}

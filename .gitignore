@@ -1,0 +1,32 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+dist/
+build/
+.pytest_cache/
+*.local.json
+
+# Local development history and unsanitized validation records.
+/.internal/
+/VALIDATION.md
+/WATERMARK-LAB.md
+
+# Environment-specific experiments and the retired custom-mergerfs adapter.
+/adapter/
+/tests/*
+!/tests/test_*.py
+!/tests/summarize_rc16.py
+!/tests/summarize_rc18.py
+!/tests/summarize_rc21.py
+!/tests/rc21_identity.py
+/tools/*
+!/tools/build_clean.py
+!/tools/check_build_isolation.py
+!/tools/installed_evidence.py
+!/tools/test_installed_rc32.py
+!/tools/package_rc32.py
+!/tools/replay_rc25.py
+!/tools/verify_rc32.py
+!/tools/verify_rc32_post2.py
+!/tools/verify_rc32_post3.py

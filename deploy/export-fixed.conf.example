@@ -1,0 +1,13 @@
+# Fixed allocation; drop-in for a dedicated export unit, not global NFS.
+# REPLACE the dynamic export drop-in; do not install both.
+# Substitute the actual pool mountpoint below. For a custom mounting service,
+# also add Requires= and After= for that service. Keep other dependencies intact.
+# Set the approved platform-specific mergerfs SHA256 in the root-owned env file.
+[Unit]
+RequiresMountsFor=/srv/mergerfs/data-pool
+After=nfs-server.service
+
+[Service]
+EnvironmentFile=/etc/mergerfs-quota/approved.env
+ExecStartPre=/usr/bin/mountpoint -q /srv/mergerfs/data-pool
+ExecStartPre=/opt/mergerfs-quota/1.0.0b1/bin/python -I -m mergerfs_quota export-check /etc/mergerfs-quota/config.json --mergerfs-sha256 ${MERGERFS_SHA256}
