@@ -12,9 +12,9 @@ mergerfs-quota uses ext4 project quotas for enforcement and stock mergerfs for f
 
 ## Why this project exists
 
-Stock mergerfs provides the merged view and branch-selection policy, but it does not provide a project-level capacity budget for a directory such as `1002/data`, nor does it guarantee that every local, NFS, and SMB client will see that directory's budget through `statfs`.
+Stock mergerfs provides the merged view and branch-selection policy, but it does not provide a project-level capacity budget for a directory such as `project-root`, nor does it guarantee that every local, NFS, and SMB client will see that directory's budget through `statfs`.
 
-`mergerfs-quota` is an external quota manager that fills that gap without replacing mergerfs. It maintains fixed or dynamic project budgets, coordinates per-branch ext4 project quotas, and exposes a quota-aware capacity view in configurations that have been validated. The two layers must describe the same tree: if mergerfs uses whole-disk roots while the quota manager accounts only for a deeper path such as `1002/data`, the accounting and the branch selected for a write can diverge. In that layout, a client may receive `EDQUOT` before the physical pool is full.
+`mergerfs-quota` is an external quota manager that fills that gap without replacing mergerfs. It maintains fixed or dynamic project budgets, coordinates per-branch ext4 project quotas, and exposes a quota-aware capacity view in configurations that have been validated. The two layers must describe the same tree: if mergerfs uses whole-disk roots while the quota manager accounts only for a deeper path such as `project-root`, the accounting and the branch selected for a write can diverge. In that layout, a client may receive `EDQUOT` before the physical pool is full.
 
 ## Highlights
 
@@ -56,7 +56,7 @@ For live use, start with the [setup and operations guide](docs/USAGE.md). It cov
 - **Dynamic transfers are not instantaneous.** They incur transaction and flush costs. A burst can consume a branch's quota before replenishment, causing an early write failure.
 - **Capacity reporting can fluctuate during transfers.** Per-filesystem changes and capacity reads are not one atomic operation. Fixed mode avoids automatic-transfer fluctuations.
 - **The quota view is not universally identical across protocols.** FUSE, NFS, and SMB may cache or forward `statfs` differently. A project budget that is correct locally is not automatically guaranteed to appear as the same total and free space in every client.
-- **The directory layout is part of the configuration.** The mergerfs branch root, the quota-managed project root, and the exported entry point must be explicitly aligned. Mixing a whole-disk root, `1002/`, and `1002/data/` is not inferred or repaired automatically.
+- **The directory layout is part of the configuration.** The mergerfs branch root, the quota-managed project root, and the exported entry point must be explicitly aligned. Mixing a whole-disk root, an intermediate account directory, and a deeper project directory is not inferred or repaired automatically.
 - **This preview has a bounded configuration scope.** It targets ext4 project-directory pools with specific mount and permission settings; one quota manager is supported at a time. Offline maintenance requires exclusive access.
 - **Recovery is not fully qualified.** Persistent quota state, active NFS/SMB handles, in-flight writes, restart timing, and physical power-loss recovery still require deployment-specific acceptance tests. Passing an isolated test does not cover every production failure mode.
 
